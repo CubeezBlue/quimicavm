@@ -3,6 +3,7 @@ import { branches, site, whatsappLink } from "@/data/site";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { PageHero } from "@/components/PageHero";
 import { ImageCarousel } from "@/components/ImageCarousel";
+import sucursalesHero from "@/assets/hero-sucursales.jpg";
 
 export const Route = createFileRoute("/sucursales")({
   head: () => ({
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/sucursales")({
       {
         name: "description",
         content:
-          "Visitanos en Villa María o en nuestra nueva sucursal de Córdoba Capital. Conocé fotos, dirección y horarios de cada local.",
+          "Visitanos en cualquiera de nuestras cinco sucursales: Villa María, Córdoba Capital, Villa Nueva, Oliva y General Cabrera. Conocé dirección y horarios de cada local.",
       },
       { property: "og:title", content: "Sucursales — Química VM" },
       {
@@ -30,9 +31,9 @@ function Sucursales() {
         eyebrow="Encontranos"
         title="Cada vez"
         accent="más cerca tuyo."
-        description="Nos podés encontrar en Villa María, nuestra casa central donde elaboramos cada producto, y ahora también en Córdoba Capital. Seguimos expandiéndonos para llegar a todos nuestros clientes con la misma atención personalizada de siempre."
+        description="Nos podés encontrar en Villa María, Córdoba Capital, Villa Nueva, Oliva y General Cabrera. Seguimos expandiéndonos para llegar a todos nuestros clientes con la misma atención personalizada de siempre."
         actions={<WhatsAppButton variant="hero" label="Hablar con una sucursal" />}
-        image={branches[0].images[1]}
+        image={{ src: sucursalesHero, alt: "Autoservicio Mayorista Química VM — sucursales" }}
         imageMode="background"
       />
 
@@ -41,9 +42,9 @@ function Sucursales() {
         <div className="container-page grid gap-10 md:grid-cols-3">
           {[
             {
-              t: "2",
+              t: "5",
               k: "Sucursales",
-              d: "Villa María (casa central) y Córdoba Capital.",
+              d: "Villa María, Córdoba Capital, Villa Nueva, Oliva y General Cabrera.",
             },
             {
               t: "120 km",

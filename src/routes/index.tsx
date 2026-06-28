@@ -4,6 +4,9 @@ import { branches } from "@/data/site";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { HeroSlider } from "@/components/HeroSlider";
 import { BrandsMarquee } from "@/components/BrandsMarquee";
+import { ShippingZones } from "@/components/ShippingZones";
+
+
 
 
 export const Route = createFileRoute("/")({
@@ -121,29 +124,41 @@ function Home() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.slice(0, 6).map((c, i) => (
-              <Link
-                key={c.slug}
-                to="/productos/$category"
-                params={{ category: c.slug }}
-                className="group relative rounded-3xl border border-[var(--color-border)] bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-mint)] text-[var(--color-aqua-deep)] transition-colors group-hover:bg-[var(--color-aqua-deep)] group-hover:text-white">
-                  <span className="font-display text-base font-bold">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-6 text-lg font-bold leading-snug tracking-tight text-foreground">
-                  {c.name}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                  {c.short}
-                </p>
-                <span className="mt-5 inline-flex items-center text-sm font-bold text-[var(--color-aqua-deep)] opacity-0 transition-opacity group-hover:opacity-100">
-                  Ver más →
-                </span>
-              </Link>
-            ))}
+            {categories.slice(0, 6).map((c, i) => {
+              return (
+                <Link
+                  key={c.slug}
+                  to="/productos/$category"
+                  params={{ category: c.slug }}
+                  className="group relative flex flex-col overflow-hidden rounded-3xl border border-[var(--color-border)] bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className="aspect-[16/10] overflow-hidden bg-[var(--color-mint)]/40">
+                    <img
+                      src={c.image}
+                      alt={c.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-7">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-mint)] text-[var(--color-aqua-deep)] transition-colors group-hover:bg-[var(--color-aqua-deep)] group-hover:text-white">
+                      <span className="font-display text-sm font-bold">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-lg font-bold leading-snug tracking-tight text-foreground">
+                      {c.name}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                      {c.short}
+                    </p>
+                    <span className="mt-4 inline-flex items-center text-sm font-bold text-[var(--color-aqua-deep)] opacity-0 transition-opacity group-hover:opacity-100">
+                      Ver más →
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
           <div className="mt-12 flex justify-center">
@@ -172,7 +187,7 @@ function Home() {
                 Dónde encontrarnos
               </span>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
-                Dos sucursales,{" "}
+                Cinco sucursales,{" "}
                 <span
                   className="font-bold italic text-[var(--color-aqua-deep)]"
                   style={{ fontFamily: "var(--font-serif)" }}
@@ -181,7 +196,7 @@ function Home() {
                 </span>
               </h2>
               <p className="mt-3 max-w-xl text-muted-foreground">
-                Atendemos desde Villa María y ahora también desde Córdoba Capital, para llegar a más clientes en toda la provincia.
+                Atendemos desde Villa María, Córdoba Capital, Villa Nueva, Oliva y General Cabrera, para llegar a más clientes en toda la provincia.
               </p>
             </div>
             <Link
@@ -196,7 +211,7 @@ function Home() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            {branches.map((b) => (
+            {branches.filter(b => b.images.length > 0).map((b) => (
               <Link
                 key={b.slug}
                 to="/sucursales"
@@ -222,6 +237,9 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* ZONA DE ENVÍOS */}
+      <ShippingZones />
 
 
 

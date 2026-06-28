@@ -1,3 +1,15 @@
+import catRopa from "@/assets/cat-ropa.jpg";
+import catAutomotor from "@/assets/cat-automotor.jpg";
+import catPileta from "@/assets/cat-pileta.jpg";
+import prodMopas from "@/assets/prod-mopas.jpg";
+import prodCepillos from "@/assets/prod-cepillos.jpg";
+import prodInsecticida from "@/assets/prod-insecticida.jpg";
+import prodDifusores from "@/assets/prod-difusores.jpg";
+import prodLimpiavidrios from "@/assets/prod-limpiavidrios.jpg";
+import prodBotellas from "@/assets/prod-botellas.jpg";
+import prodEnvases from "@/assets/prod-envases.jpg";
+import prodSahumerios from "@/assets/prod-sahumerios.jpg";
+
 export type Product = {
   name: string;
   sizes?: string[];
@@ -9,8 +21,10 @@ export type Category = {
   name: string;
   short: string;
   description: string;
+  image: string;
   products: Product[];
 };
+
 
 export const categories: Category[] = [
   {
@@ -19,6 +33,7 @@ export const categories: Category[] = [
     short: "Jabones líquidos, suavizantes, lavandinas y quitamanchas para el cuidado de la ropa.",
     description:
       "Línea completa para lavandería: jabones líquidos concentrados, suavizantes en múltiples fragancias, perfumes para ropa y quitamanchas profesionales.",
+    image: catRopa,
     products: [
       { name: "Jabón Líquido B/E (Tipo Ariel 8% mat. activa)", sizes: ["5 L", "10 L", "20 L"] },
       { name: "Jabón Líquido con Suavizante B/E (Tipo Ala)", sizes: ["5 L", "10 L", "20 L"] },
@@ -55,6 +70,7 @@ export const categories: Category[] = [
     short: "Ceras autobrillo, líquidos de lampazo y removedores para todo tipo de pisos.",
     description:
       "Ceras autobrillo en distintas tonalidades, líneas profesionales y soluciones para pisos de madera, mosaico y porcelanato.",
+    image: prodMopas,
     products: [
       { name: "Cera Autobrillo Incolora Base (1+3)" },
       { name: "Cera Autobrillo Roja y Negra Base (1+3)" },
@@ -80,6 +96,7 @@ export const categories: Category[] = [
     short: "Escobillones, esponjas, trapos, bolsas, mopas y accesorios para la limpieza diaria.",
     description:
       "Todo lo que necesitás para equipar tu negocio o tu casa: papeles, descartables, mopas, broches, rejillas y mucho más.",
+    image: prodCepillos,
     products: [
       { name: "Antorchas para Patios" },
       { name: "Balerinas de Colores (super absorbentes)" },
@@ -108,6 +125,7 @@ export const categories: Category[] = [
     short: "Cloro puro, lavandinas concentradas, creolina y insecticidas profesionales.",
     description:
       "Productos de alta concentración para desinfección y control de plagas, con presentaciones de 5, 10 y 20 litros.",
+    image: prodInsecticida,
     products: [
       { name: "Cloro Puro 100% (1 + 1½ de agua)", sizes: ["5 L", "10 L", "20 L"] },
       { name: "Lavandina 50% L.P.U. (Tipo Ayudín)", sizes: ["5 L", "10 L", "20 L"] },
@@ -127,6 +145,7 @@ export const categories: Category[] = [
     short: "Más de 20 fragancias en dilución 1+80 para ambientar y desodorizar.",
     description:
       "Desodorantes concentrados 1+80 listos para diluir y envasar. Aroma persistente y rendimiento profesional.",
+    image: prodDifusores,
     products: [
       { name: "Desodorante Pino 1+80" },
       { name: "Desodorante Pino Lux 1+80" },
@@ -158,6 +177,7 @@ export const categories: Category[] = [
     short: "Desengrasantes, limpia vidrios, limpia hornos, destapacañerías y lustramuebles.",
     description:
       "Línea profesional para cocinas, baños y mantenimiento general. Concentrados y listos para usar.",
+    image: prodLimpiavidrios,
     products: [
       { name: "Desengrasante c/Limón L.P.U." },
       { name: "Desengrasante Concentrado Rojo 1+3" },
@@ -181,6 +201,7 @@ export const categories: Category[] = [
     short: "Detergentes nacarados, cremosos y cristal para uso doméstico y profesional.",
     description:
       "Detergentes con distintos niveles de concentración y formulación, desde piel sensible hasta uso intensivo.",
+    image: prodBotellas,
     products: [
       { name: "Detergente 30% 1+2" },
       { name: "Detergente Nacarado L.P.U. (Piel Sensible)" },
@@ -195,6 +216,7 @@ export const categories: Category[] = [
     short: "Shampoo, siliconas, renovadores, desengrasantes y perfumes para el auto.",
     description:
       "Productos para lavadero, gomería y cuidado integral del vehículo. Calidad profesional.",
+    image: catAutomotor,
     products: [
       { name: "Shampoo para Auto Siliconado L.P.U." },
       { name: "Renovador de Caucho L.P.U." },
@@ -216,6 +238,7 @@ export const categories: Category[] = [
     short: "Cloro en pastillas y granulado, clarificantes, alguicidas y accesorios.",
     description:
       "Línea completa para mantener tu pileta cristalina toda la temporada: químicos, dosificadores y accesorios.",
+    image: catPileta,
     products: [
       { name: "Pastilla de Cloro 50 g" },
       { name: "Pastilla de Cloro Triple Acción 200 g" },
@@ -239,6 +262,7 @@ export const categories: Category[] = [
     short: "Perfumes ambientales, jabones de tocador, alcohol en gel y envases.",
     description:
       "Una línea diversa para complementar el catálogo: cuidado personal, aromatización de ambientes y envases vacíos.",
+    image: prodEnvases,
     products: [
       { name: "Antiespumante Concentrado 1+100" },
       { name: "Alcohol Industrial" },
@@ -271,6 +295,7 @@ export const categories: Category[] = [
     short: "Difusores, aceites esenciales, pasta limpia manos y novedades del catálogo.",
     description:
       "Las últimas incorporaciones a nuestra línea: aceites difusores, hornillos, pasta limpia manos y más.",
+    image: prodSahumerios,
     products: [
       {
         name: "Aceite Difusor x ¼",

@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SucursalesRouteImport } from './routes/sucursales'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProductosRouteImport } from './routes/productos'
 import { Route as EmpresaRouteImport } from './routes/empresa'
 import { Route as ContactoRouteImport } from './routes/contacto'
@@ -21,11 +20,6 @@ import { Route as ProductosCategoryRouteImport } from './routes/productos.$categ
 const SucursalesRoute = SucursalesRouteImport.update({
   id: '/sucursales',
   path: '/sucursales',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductosRoute = ProductosRouteImport.update({
@@ -64,7 +58,6 @@ export interface FileRoutesByFullPath {
   '/contacto': typeof ContactoRoute
   '/empresa': typeof EmpresaRoute
   '/productos': typeof ProductosRouteWithChildren
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sucursales': typeof SucursalesRoute
   '/productos/$category': typeof ProductosCategoryRoute
   '/productos/': typeof ProductosIndexRoute
@@ -73,7 +66,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/empresa': typeof EmpresaRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sucursales': typeof SucursalesRoute
   '/productos/$category': typeof ProductosCategoryRoute
   '/productos': typeof ProductosIndexRoute
@@ -84,7 +76,6 @@ export interface FileRoutesById {
   '/contacto': typeof ContactoRoute
   '/empresa': typeof EmpresaRoute
   '/productos': typeof ProductosRouteWithChildren
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sucursales': typeof SucursalesRoute
   '/productos/$category': typeof ProductosCategoryRoute
   '/productos/': typeof ProductosIndexRoute
@@ -96,7 +87,6 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/empresa'
     | '/productos'
-    | '/sitemap.xml'
     | '/sucursales'
     | '/productos/$category'
     | '/productos/'
@@ -105,7 +95,6 @@ export interface FileRouteTypes {
     | '/'
     | '/contacto'
     | '/empresa'
-    | '/sitemap.xml'
     | '/sucursales'
     | '/productos/$category'
     | '/productos'
@@ -115,7 +104,6 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/empresa'
     | '/productos'
-    | '/sitemap.xml'
     | '/sucursales'
     | '/productos/$category'
     | '/productos/'
@@ -126,7 +114,6 @@ export interface RootRouteChildren {
   ContactoRoute: typeof ContactoRoute
   EmpresaRoute: typeof EmpresaRoute
   ProductosRoute: typeof ProductosRouteWithChildren
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SucursalesRoute: typeof SucursalesRoute
 }
 
@@ -137,13 +124,6 @@ declare module '@tanstack/react-router' {
       path: '/sucursales'
       fullPath: '/sucursales'
       preLoaderRoute: typeof SucursalesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/productos': {
@@ -210,7 +190,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactoRoute: ContactoRoute,
   EmpresaRoute: EmpresaRoute,
   ProductosRoute: ProductosRouteWithChildren,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SucursalesRoute: SucursalesRoute,
 }
 export const routeTree = rootRouteImport

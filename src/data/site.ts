@@ -1,10 +1,8 @@
-import vm1 from "@/assets/vm-1.webp";
-import vm2 from "@/assets/vm-2.webp";
-import vm3 from "@/assets/vm-3.webp";
-import vm4 from "@/assets/vm-4.webp";
-import cba1 from "@/assets/cba-1.webp";
-import cba2 from "@/assets/cba-2.webp";
-import cba3 from "@/assets/cba-3.webp";
+import sucVm from "@/assets/suc-villa-maria.jpg";
+import sucCba from "@/assets/suc-cordoba.jpg";
+import sucVn from "@/assets/suc-villa-nueva.jpg";
+import sucOliva from "@/assets/suc-oliva.jpg";
+import sucGc from "@/assets/suc-general-cabrera.jpg";
 
 export const site = {
   name: "Química VM",
@@ -19,6 +17,10 @@ export const site = {
   city: "Villa María, Córdoba",
   hours: "Lunes a viernes · 8 a 12 hs y 15 a 19 hs",
   shipping: "Envíos a domicilio en Villa María y una vez al mes a 120 km a la redonda.",
+  social: {
+    instagram: "https://www.instagram.com/quimicavm_ok",
+    facebook: "https://www.facebook.com/quimicavm",
+  },
 };
 
 export const whatsappLink = (msg?: string) =>
@@ -46,12 +48,12 @@ export const branches: Branch[] = [
     slug: "villa-maria",
     name: "Casa Central — Villa María",
     city: "Villa María, Córdoba",
-    address: "Villa María, Córdoba, Argentina",
+    address: "Porfiro Seppey 485, Villa María, Córdoba",
     hours: "Lun a Vie · 8:00 a 12:00 y 15:00 a 19:00",
     phone: site.phoneDisplay,
     whatsapp: site.whatsappDisplay,
-    mapsQuery: "Química VM Villa María",
-    mapsUrl: "https://share.google/1GMcxJFzl6K8Aeeps",
+    mapsQuery: "Porfiro Seppey 485, Villa María, Córdoba",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Porfiro+Seppey+485%2C+Villa+Mar%C3%ADa%2C+C%C3%B3rdoba",
     intro:
       "Nuestra casa central nació en Villa María hace más de tres años. Acá funciona la fábrica donde elaboramos cada uno de nuestros productos y el autoservicio mayorista y minorista, con atención personalizada y depósito propio para entregar al instante.",
     highlights: [
@@ -61,24 +63,21 @@ export const branches: Branch[] = [
       "Reparto a domicilio en la ciudad",
     ],
     images: [
-      { src: vm1, alt: "Frente del local de Química VM en Villa María" },
-      { src: vm2, alt: "Sucursal Villa María — entrada y exhibidores" },
-      { src: vm3, alt: "Interior del depósito de Química VM con productos" },
-      { src: vm4, alt: "Cartel de autoservicio mayorista de Química VM" },
+      { src: sucVm, alt: "Sucursal Química VM en Villa María" },
     ],
   },
   {
     slug: "cordoba",
     name: "Sucursal — Córdoba Capital",
     city: "Córdoba Capital",
-    address: "Córdoba Capital, Argentina",
+    address: "Bv. de los Alemanes 4023, Córdoba Capital",
     hours: "Lun a Vie · 8:00 a 12:00 y 15:00 a 19:00",
     phone: site.phoneDisplay,
     whatsapp: site.whatsappDisplay,
-    mapsQuery: "Química VM Córdoba",
-    mapsUrl: "https://share.google/myI8e2MGMRAmX7lJI",
+    mapsQuery: "Bv. de los Alemanes 4023, Córdoba Capital",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bv.+de+los+Alemanes+4023%2C+C%C3%B3rdoba+Capital",
     intro:
-      "Nuestra apertura más reciente: una sucursal en Córdoba Capital pensada para estar más cerca de los clientes de la ciudad y alrededores. Acá ofrecemos toda la línea Química VM, con el mismo nivel de asesoramiento y atención que nos caracteriza.",
+      "Nuestra sucursal en Córdoba Capital pensada para estar más cerca de los clientes de la ciudad y alrededores. Acá ofrecemos toda la línea Química VM, con el mismo nivel de asesoramiento y atención que nos caracteriza.",
     highlights: [
       "Cobertura para Córdoba Capital y zona",
       "Toda la línea de productos disponible",
@@ -86,10 +85,100 @@ export const branches: Branch[] = [
       "Atención mayorista y minorista",
     ],
     images: [
-      { src: cba1, alt: "Frente de la sucursal de Química VM en Córdoba" },
-      { src: cba2, alt: "Fábrica Química VM — fachada del portón azul" },
-      { src: cba3, alt: "Edificio de Química VM en Córdoba Capital" },
+      { src: sucCba, alt: "Sucursal Química VM en Córdoba Capital" },
     ],
+  },
+  {
+    slug: "villa-nueva",
+    name: "Sucursal — Villa Nueva",
+    city: "Villa Nueva, Córdoba",
+    address: "Av. Carranza esq. Libertad, Villa Nueva, Córdoba",
+    hours: "Lun a Vie · 8:00 a 12:00 y 15:00 a 19:00",
+    phone: site.phoneDisplay,
+    whatsapp: site.whatsappDisplay,
+    mapsQuery: "Av. Carranza esq. Libertad, Villa Nueva, Córdoba",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Carranza+esq.+Libertad%2C+Villa+Nueva%2C+C%C3%B3rdoba",
+    intro:
+      "Nuestra sucursal en Villa Nueva nos permite estar más cerca de los clientes de la zona. Atención mayorista y minorista con la misma calidad de productos Química VM.",
+    highlights: [
+      "Atención en Villa Nueva y zona",
+      "Productos de fábrica propia",
+      "Asesoramiento personalizado",
+      "Mayorista y minorista",
+    ],
+    images: [{ src: sucVn, alt: "Sucursal Química VM en Villa Nueva" }],
+  },
+  {
+    slug: "oliva",
+    name: "Sucursal — Oliva",
+    city: "Oliva, Córdoba",
+    address: "Leandro N. Alem 263, Oliva, Córdoba",
+    hours: "Lun a Vie · 8:00 a 12:00 y 15:00 a 19:00",
+    phone: site.phoneDisplay,
+    whatsapp: site.whatsappDisplay,
+    mapsQuery: "Leandro N. Alem 263, Oliva, Córdoba",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Leandro+N.+Alem+263%2C+Oliva%2C+C%C3%B3rdoba",
+    intro:
+      "Presentes en Oliva con atención personalizada y stock permanente. Llevamos los productos Química VM a cada rincón de la provincia.",
+    highlights: [
+      "Cobertura para Oliva y alrededores",
+      "Stock permanente",
+      "Atención mayorista y minorista",
+      "Envíos en la zona",
+    ],
+    images: [{ src: sucOliva, alt: "Sucursal Química VM en Oliva" }],
+  },
+  {
+    slug: "general-cabrera",
+    name: "Sucursal — General Cabrera",
+    city: "General Cabrera, Córdoba",
+    address: "San Martín 410, Ruta 158, General Cabrera, Córdoba",
+    hours: "Lun a Vie · 8:00 a 12:00 y 15:00 a 19:00",
+    phone: site.phoneDisplay,
+    whatsapp: site.whatsappDisplay,
+    mapsQuery: "San Martín 410, General Cabrera, Córdoba",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=San+Mart%C3%ADn+410%2C+General+Cabrera%2C+C%C3%B3rdoba",
+    intro:
+      "Nuestra sucursal en General Cabrera amplía nuestra red de distribución en el sur de la provincia. Atención directa con productos de fabricación propia.",
+    highlights: [
+      "Cobertura sur de Córdoba",
+      "Productos de fabricación propia",
+      "Atención personalizada",
+      "Mayorista y minorista",
+    ],
+    images: [{ src: sucGc, alt: "Sucursal Química VM en General Cabrera" }],
+  },
+];
+
+import listaArtRev from "@/assets/lista-articulos-revendedor.pdf";
+import listaArtZona from "@/assets/lista-articulos-zona.pdf";
+import listaLiqRev from "@/assets/lista-liquidos-revendedor.pdf";
+import listaLiqZona from "@/assets/lista-liquidos-zona.pdf";
+
+export const priceLists = [
+  {
+    title: "Artículos — Revendedor",
+    description: "Lista mayorista de artículos para revendedores.",
+    url: listaArtRev,
+    updated: "20/05/2026",
+  },
+  {
+    title: "Artículos — Revendedor Zona",
+    description: "Lista mayorista de artículos para revendedores de zona.",
+    url: listaArtZona,
+    updated: "20/05/2026",
+  },
+  {
+    title: "Líquidos — Revendedor",
+    description: "Lista mayorista de líquidos para revendedores.",
+    url: listaLiqRev,
+    updated: "01/05/2026",
+  },
+  {
+    title: "Líquidos — Revendedor Zona",
+    description: "Lista mayorista de líquidos para revendedores de zona.",
+    url: listaLiqZona,
+    updated: "01/05/2026",
   },
 ];
 

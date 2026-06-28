@@ -10,6 +10,15 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { PageHero } from "@/components/PageHero";
 import { LightboxGallery } from "@/components/LightboxGallery";
 import empresaHero from "@/assets/hero-empresa.jpg";
+import opForklift from "@/assets/op-forklift.jpg";
+import opWarehouse from "@/assets/op-warehouse.jpg";
+import storefront from "@/assets/storefront.jpg";
+import deliveryVan from "@/assets/delivery-van.jpg";
+import brandBottles from "@/assets/brand-bottles.jpg";
+import prodEnvases from "@/assets/prod-envases.jpg";
+import prodTuppers from "@/assets/prod-tuppers.jpg";
+import prodSahumerios from "@/assets/prod-sahumerios.jpg";
+import prodBasureros from "@/assets/prod-basureros.jpg";
 
 
 export const Route = createFileRoute("/empresa")({
@@ -32,7 +41,19 @@ export const Route = createFileRoute("/empresa")({
 });
 
 function Empresa() {
-  const gallery = [...branches[0].images, ...branches[1].images];
+  const gallery = [
+    { src: opForklift, alt: "Operario manejando autoelevador en planta" },
+    { src: brandBottles, alt: "Línea de productos QVM en góndola" },
+    { src: opWarehouse, alt: "Preparación de pedidos en depósito" },
+    { src: storefront, alt: "Frente del local Química VM" },
+    { src: deliveryVan, alt: "Vehículo de envíos Química VM" },
+    { src: prodEnvases, alt: "Envases plásticos de fábrica" },
+    { src: prodTuppers, alt: "Línea hogar Practi House" },
+    { src: prodSahumerios, alt: "Sahumerios Iluminarte" },
+    { src: prodBasureros, alt: "Cestos de residuos línea hogar" },
+    ...branches[0].images,
+    ...branches[1].images,
+  ];
 
   return (
     <>
@@ -75,7 +96,7 @@ function Empresa() {
                 </span>
               </h2>
               <p className="mt-4 text-sm text-muted-foreground">
-                Tres años en el mercado, dos sucursales y la misma vocación de servicio.
+                Tres años en el mercado, cinco sucursales y la misma vocación de servicio.
               </p>
             </div>
             <div className="space-y-5">
